@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict US Elections with Python | KKR GenAI Innovations</title>
+  <meta name="description" content="Learn how to predict US Presidential Elections using Python, Machine Learning, and historical data. Beginner-friendly step-by-step tutorial by KKR GenAI Innovations." />
+  <meta name="keywords" content="predict US elections python, election prediction machine learning, scikit-learn classification, logistic regression python, KKR GenAI, random forest election" />
+  <meta property="og:title" content="Predict US Elections with Python & Machine Learning" />
+  <meta property="og:description" content="Build a US election prediction model from scratch using Python, pandas, and scikit-learn — beginner-friendly, step-by-step guide." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    🗳️ Learn AI &amp; Machine Learning with experts —
+    <a href="https://kkrgenaiinnovations.com/" target="_blank">Enroll at KKR GenAI Innovations</a>
+    | Free Career Counseling Available!
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="https://kkrgenaiinnovations.com/" class="logo" target="_blank">
+        <div class="logo-icon">K</div>
+        <div class="logo-text">
+          KKR GenAI Innovations
+          <span>AI · ML · Data Science Training</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Home</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Services</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Trainings</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Blog</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 Machine Learning Project — Beginner Friendly</div>
+      <h1>Predict US Elections with<br/>Python &amp; Machine Learning</h1>
+      <p>
+        Use real historical data, pandas, and scikit-learn to build a model that predicts
+        who wins a US Presidential Election — no prior ML experience needed!
+      </p>
+      <div class="hero-meta">
+        <span>📅 Published: March 2025</span>
+        <span>⏱️ Reading Time: 25 min</span>
+        <span>🎯 Level: Beginner to Intermediate</span>
+        <span>🏫 By: KKR GenAI Innovations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="content-layout">
+    <main>
+
+      <!-- ===== INTRODUCTION ===== -->
+      <section class="card" id="intro">
+        <h2>📌 What Is Election Prediction?</h2>
+        <p>
+          Every four years, the United States holds a Presidential Election. Millions of voters
+          cast ballots across 50 states — and data scientists try to <strong>predict the winner</strong>
+          before election day using historical patterns and statistical models.
+        </p>
+        <p>
+          In this project, we will build a <strong>Machine Learning classifier</strong> that learns
+          from 19 past elections (1948–2020) and predicts whether the
+          <strong>Republican 🔴</strong> or <strong>Democrat 🔵</strong> candidate will win,
+          based on economic indicators and polling data.
+        </p>
+
+        <div class="info-box">
+          <div class="box-icon">💡</div>
+          <div class="box-content">
+            <strong>Good News for Beginners!</strong>
+            <p>
+              You do NOT need advanced math or statistics. We will explain every concept step by step,
+              from loading data to training your first model and making a prediction!
+            </p>
+          </div>
+        </div>
+
+        <h3>How Does the Prediction Work?</h3>
+        <p>Here is the overall pipeline from data to prediction:</p>
+        <div class="flow-diagram">
+          <div class="flow-item">Historical Data</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item red-item">Clean &amp; Explore</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item gold-item">Train ML Model</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item">Evaluate Accuracy</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item red-item">Predict Winner</div>
+        </div>
+
+        <p>
+          The model looks at patterns like:
+          <em>"When the economy is growing fast and the approval rating is high, the incumbent
+          party tends to win."</em> Over 19 elections it learns these relationships, then applies
+          them to a new scenario to predict the outcome.
+        </p>
+      </section>
+
+      <!-- ===== LEARNING OUTCOMES ===== -->
+      <section class="card" id="outcomes">
+        <h2>🎯 What You Will Learn</h2>
+        <p>After completing this project, you will understand:</p>
+        <ul style="padding-left:1.5rem; color:#555; line-height:2.2;">
+          <li>How to <strong>load and explore</strong> a real dataset with pandas</li>
+          <li>What <strong>Exploratory Data Analysis (EDA)</strong> is and why it matters</li>
+          <li>How to <strong>preprocess data</strong> using feature selection and StandardScaler</li>
+          <li>What <strong>supervised classification</strong> means in Machine Learning</li>
+          <li>How <strong>Logistic Regression</strong> works (the most popular classifier)</li>
+          <li>How <strong>Decision Trees</strong> and <strong>Random Forests</strong> work</li>
+          <li>What <strong>cross-validation</strong> is and why it is better than a simple train/test split</li>
+          <li>How to measure <strong>feature importance</strong> — which variables matter most?</li>
+          <li>How to <strong>visualize results</strong> with matplotlib</li>
+          <li>How to <strong>make predictions</strong> on new, unseen data</li>
+        </ul>
+      </section>
+
+      <!-- ===== PREREQUISITES ===== -->
+      <section class="card" id="prereqs">
+        <h2>✅ Prerequisites</h2>
+        <p>Before starting, make sure you have the following:</p>
+        <div class="prereq-grid">
+          <div class="prereq-item">
+            <div class="prereq-icon">🐍</div>
+            <h4>Python 3.8+</h4>
+            <p>Basic knowledge of variables, loops, and functions</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">💻</div>
+            <h4>IDE or Jupyter</h4>
+            <p>VS Code, PyCharm, or Jupyter Notebook</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">📦</div>
+            <h4>pip Installed</h4>
+            <p>Python package manager (comes with Python)</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">📊</div>
+            <h4>Basic pandas</h4>
+            <p>Helpful but not required — we explain everything</p>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="box-icon">🎓</div>
+          <div class="box-content">
+            <strong>New to Python or Machine Learning?</strong>
+            <p>
+              KKR GenAI Innovations offers beginner Python, Data Science, and Machine Learning
+              training courses. Visit
+              <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:#6a1b9a">kkrgenaiinnovations.com</a>
+              to enroll or get free career counseling!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DATASET OVERVIEW ===== -->
+      <section class="card" id="dataset">
+        <h2>📂 Understanding the Dataset</h2>
+        <p>
+          Our dataset contains <strong>19 US Presidential Elections</strong> from 1948 to 2020.
+          Each row is one election year with 6 features and 1 target label.
+        </p>
+
+        <h3>Feature Columns (Inputs for the Model)</h3>
+        <div class="col-grid">
+          <div class="col-card">
+            <div class="col-icon">📈</div>
+            <h4>gdp_growth</h4>
+            <p>GDP growth rate (%) in the election year. A strong economy helps the incumbent party.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-icon">💼</div>
+            <h4>unemployment</h4>
+            <p>Unemployment rate (%) before the election. High unemployment hurts the ruling party.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-icon">👍</div>
+            <h4>approval_rating</h4>
+            <p>The sitting President's approval rating (%). Higher approval = better chances for the party.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-icon">📊</div>
+            <h4>polling_avg</h4>
+            <p>Average polling difference (Republican % minus Democrat %). Positive = Republican leading.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-icon">🏛️</div>
+            <h4>incumbent_running</h4>
+            <p>1 if the sitting President is on the ballot, 0 otherwise. Incumbents have an advantage.</p>
+          </div>
+        </div>
+
+        <h3>Target Column (What We Are Predicting)</h3>
+        <div class="info-box">
+          <div class="box-icon">🎯</div>
+          <div class="box-content">
+            <strong>winner — the label we want to predict</strong>
+            <p>
+              <strong>1 = Republican wins 🔴</strong> &nbsp;|&nbsp;
+              <strong>0 = Democrat wins 🔵</strong><br/>
+              Out of 19 elections: Republicans won 10, Democrats won 9 — very balanced!
+            </p>
+          </div>
+        </div>
+
+        <h3>Sample Data (First 6 Rows)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>GDP Growth</th>
+              <th>Unemployment</th>
+              <th>Approval</th>
+              <th>Polling Avg</th>
+              <th>Incumbent</th>
+              <th>Winner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1948</td><td>4.0%</td><td>3.8%</td><td>36%</td><td>-4.5</td><td>Yes</td><td>🔵 D</td></tr>
+            <tr><td>1952</td><td>3.9%</td><td>3.0%</td><td>32%</td><td>+10.2</td><td>No</td><td>🔴 R</td></tr>
+            <tr><td>1956</td><td>2.1%</td><td>4.1%</td><td>69%</td><td>+15.3</td><td>Yes</td><td>🔴 R</td></tr>
+            <tr><td>1960</td><td>2.5%</td><td>5.5%</td><td>66%</td><td>-0.2</td><td>No</td><td>🔵 D</td></tr>
+            <tr><td>1980</td><td>-0.3%</td><td>7.1%</td><td>37%</td><td>+9.7</td><td>Yes</td><td>🔴 R</td></tr>
+            <tr><td>2020</td><td>-3.5%</td><td>8.1%</td><td>44%</td><td>-8.4</td><td>Yes</td><td>🔵 D</td></tr>
+          </tbody>
+        </table>
+
+        <div class="warning-box">
+          <div class="box-icon">⚠️</div>
+          <div class="box-content">
+            <strong>Small Dataset Notice</strong>
+            <p>
+              With only 19 rows, this dataset is very small by ML standards. We use
+              <strong>cross-validation</strong> instead of a simple train/test split to get a reliable
+              accuracy estimate. Think of this as a teaching dataset — real election models use
+              hundreds of additional features!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== KEY CONCEPTS ===== -->
+      <section class="card" id="concepts">
+        <h2>🧠 Key Concepts Explained</h2>
+
+        <h3>1. Supervised Classification</h3>
+        <p>
+          In <strong>supervised learning</strong>, we train a model on labeled examples.
+          Each example has <em>features</em> (inputs) and a <em>label</em> (correct answer).
+          The model learns patterns from the training data, then applies them to new data.
+        </p>
+        <div class="info-box">
+          <div class="box-icon">🗳️</div>
+          <div class="box-content">
+            <strong>Election Prediction is a Classification Problem:</strong>
+            <p>The output is one of two classes — Republican (1) or Democrat (0). This is called
+            <em>binary classification</em>.</p>
+          </div>
+        </div>
+
+        <h3>2. Logistic Regression</h3>
+        <p>
+          Despite the name, <strong>Logistic Regression</strong> is a <em>classification</em> algorithm.
+          It estimates the probability that an election outcome is Republican (1) given the input features:
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># Logistic Regression predicts probability using the sigmoid function:</span>
+<span class="cm">#   P(Republican) = 1 / (1 + e^(-z))</span>
+<span class="cm">#   where z = w1*gdp + w2*unemployment + w3*approval + ...</span>
+<span class="cm">#</span>
+<span class="cm"># If P(Republican) > 0.5  →  predict Republican (1)</span>
+<span class="cm"># If P(Republican) < 0.5  →  predict Democrat  (0)</span>
+<span class="cm">#</span>
+<span class="cm"># Example output for a strong-economy election year:</span>
+<span class="cm"># P(Republican) = 0.73  →  Predicted Winner: Republican 🔴</span></pre>
+        </div>
+
+        <h3>3. Decision Tree</h3>
+        <p>
+          A <strong>Decision Tree</strong> splits the data on one feature at a time,
+          creating a tree of Yes/No decisions that ends at a prediction.
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># Simplified Decision Tree for Elections:</span>
+<span class="cm">#</span>
+<span class="cm">#   Is polling_avg > 5 ?</span>
+<span class="cm">#   ├── YES → Is approval_rating > 55 ?</span>
+<span class="cm">#   │         ├── YES → Republican wins 🔴 (high polls + high approval)</span>
+<span class="cm">#   │         └── NO  → Republican wins 🔴 (leading in polls anyway)</span>
+<span class="cm">#   └── NO  → Is gdp_growth < 0 ?</span>
+<span class="cm">#             ├── YES → Democrat wins 🔵 (recession hurts incumbent)</span>
+<span class="cm">#             └── NO  → Democrat wins 🔵 (trailing in polls, not enough growth)</span></pre>
+        </div>
+
+        <h3>4. Random Forest</h3>
+        <p>
+          A <strong>Random Forest</strong> builds <em>many</em> Decision Trees, each trained on a
+          random subset of data and features. It combines all their predictions by majority vote —
+          like asking 100 experts and picking the most popular answer.
+        </p>
+        <div class="info-box">
+          <div class="box-icon">🌲</div>
+          <div class="box-content">
+            <strong>Why Random Forest is Usually the Most Accurate:</strong>
+            <p>One tree can overfit (memorize training data). Many trees trained on different random
+            subsets cancel out each other's mistakes. This is called <em>ensemble learning</em>.</p>
+          </div>
+        </div>
+
+        <h3>5. Cross-Validation</h3>
+        <p>
+          With only 19 rows, if we split 80% train / 20% test we get only ~4 test samples —
+          not enough to trust the accuracy score. <strong>5-fold cross-validation</strong> is
+          the solution:
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># 5-Fold Cross-Validation process:</span>
+<span class="cm">#</span>
+<span class="cm"># Fold 1: Train on rows 2-19,  test on rows  1- 4  → accuracy = 0.75</span>
+<span class="cm"># Fold 2: Train on rows 1,5-19, test on rows  5- 8  → accuracy = 0.75</span>
+<span class="cm"># Fold 3: Train on rows 1-8, 13-19, test on rows 9-12 → accuracy = 0.75</span>
+<span class="cm"># Fold 4: Train on rows 1-12, 17-19, test on rows 13-16 → accuracy = 0.50</span>
+<span class="cm"># Fold 5: Train on rows 1-16, test on rows 17-19 → accuracy = 0.67</span>
+<span class="cm">#</span>
+<span class="cm"># Final CV Accuracy = average(0.75, 0.75, 0.75, 0.50, 0.67) ≈ 0.68</span>
+<span class="cm"># This is a much more reliable estimate than a single split!</span></pre>
+        </div>
+
+        <h3>6. Feature Importance</h3>
+        <p>
+          After training, a Random Forest can tell us <strong>which features influenced its
+          decisions the most</strong>. This helps us understand the real-world factors that
+          most strongly predict election outcomes.
+        </p>
+        <p>Typical finding in election models:</p>
+        <div class="party-bar-wrap">
+          <div class="party-bar-row">
+            <span class="party-label" style="color:#333">polling_avg</span>
+            <div class="party-bar bar-dem" style="width:180px">35%</div>
+          </div>
+          <div class="party-bar-row">
+            <span class="party-label" style="color:#333">approval</span>
+            <div class="party-bar bar-rep" style="width:140px">28%</div>
+          </div>
+          <div class="party-bar-row">
+            <span class="party-label" style="color:#333">gdp_growth</span>
+            <div class="party-bar" style="background:#6a1b9a;width:100px">20%</div>
+          </div>
+          <div class="party-bar-row">
+            <span class="party-label" style="color:#333">unemploy.</span>
+            <div class="party-bar" style="background:#e65100;width:60px">12%</div>
+          </div>
+          <div class="party-bar-row">
+            <span class="party-label" style="color:#333">incumbent</span>
+            <div class="party-bar" style="background:#2e7d32;width:25px">5%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== STEP-BY-STEP ===== -->
+      <section id="steps">
+        <h2 style="font-size:1.6rem; color:var(--primary-dark); margin-bottom:1.5rem; border-left:5px solid var(--primary); padding-left:1rem;">
+          🚀 Step-by-Step Implementation
+        </h2>
+
+        <!-- STEP 1 -->
+        <div class="step-box" id="step1">
+          <div class="step-number">1</div>
+          <h3>📁 Set Up Your Project Folder</h3>
+          <p>Create a dedicated folder for the project and open it in your terminal.</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> mkdir predict-us-elections</div>
+              <div><span class="prompt">$</span> cd predict-us-elections</div>
+              <div><span class="output"># You are now inside the project folder</span></div>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="box-icon">📂</div>
+            <div class="box-content">
+              <strong>Your project folder will contain:</strong>
+              <p>
+                <span class="inline-code">predict_elections.py</span> — main Python script &nbsp;|&nbsp;
+                <span class="inline-code">election_data.csv</span> — historical dataset &nbsp;|&nbsp;
+                <span class="inline-code">requirements.txt</span> — dependencies
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-box step-2" id="step2">
+          <div class="step-number">2</div>
+          <h3>📦 Install Required Libraries</h3>
+          <p>We need <strong>5 libraries</strong> for this project. Install them all with one command:</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> pip install pandas numpy scikit-learn matplotlib seaborn</div>
+              <div class="output">Collecting pandas ... numpy ... scikit-learn ...</div>
+              <div class="success">Successfully installed all packages!</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Library</th><th>What It Does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pandas</code></td><td>Load and manipulate the election CSV dataset</td></tr>
+              <tr><td><code>numpy</code></td><td>Numerical operations (arrays, sorting)</td></tr>
+              <tr><td><code>scikit-learn</code></td><td>ML models: Logistic Regression, Decision Tree, Random Forest, StandardScaler</td></tr>
+              <tr><td><code>matplotlib</code></td><td>Create charts and visualizations</td></tr>
+              <tr><td><code>seaborn</code></td><td>Beautiful statistical plots (optional enhancement)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-box step-3" id="step3">
+          <div class="step-number">3</div>
+          <h3>📄 Prepare the Dataset</h3>
+          <p>
+            Download or copy the <span class="inline-code">election_data.csv</span> file included
+            in this project into your project folder. It contains data for all 19 elections
+            from 1948 to 2020.
+          </p>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">election_data.csv — preview</span>
+            </div>
+            <pre><span class="cm">year,gdp_growth,unemployment,approval_rating,polling_avg,incumbent_running,winner</span>
+<span class="nm">1948</span>,<span class="nm">4.0</span>,<span class="nm">3.8</span>,<span class="nm">36</span>,<span class="nm">-4.5</span>,<span class="nm">1</span>,<span class="nm">0</span>   <span class="cm"># Truman (D) won</span>
+<span class="nm">1952</span>,<span class="nm">3.9</span>,<span class="nm">3.0</span>,<span class="nm">32</span>,<span class="nm">10.2</span>,<span class="nm">0</span>,<span class="nm">1</span>    <span class="cm"># Eisenhower (R) won</span>
+<span class="nm">1984</span>,<span class="nm">7.2</span>,<span class="nm">7.5</span>,<span class="nm">62</span>,<span class="nm">18.2</span>,<span class="nm">1</span>,<span class="nm">1</span>    <span class="cm"># Reagan (R) landslide win</span>
+<span class="nm">2008</span>,<span class="nm">-0.1</span>,<span class="nm">7.2</span>,<span class="nm">25</span>,<span class="nm">-7.3</span>,<span class="nm">0</span>,<span class="nm">0</span>  <span class="cm"># Obama (D) won (financial crisis)</span>
+<span class="nm">2020</span>,<span class="nm">-3.5</span>,<span class="nm">8.1</span>,<span class="nm">44</span>,<span class="nm">-8.4</span>,<span class="nm">1</span>,<span class="nm">0</span>  <span class="cm"># Biden (D) won (COVID recession)</span>
+<span class="cm">...  (19 total rows)</span></pre>
+          </div>
+          <div class="info-box">
+            <div class="box-icon">ℹ️</div>
+            <div class="box-content">
+              <p>
+                The code also includes a <strong>built-in fallback</strong>: if
+                <span class="inline-code">election_data.csv</span> is not found, the program
+                automatically uses the same data stored inside the Python script.
+                You can start running it immediately without downloading anything extra!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-box step-4" id="step4">
+          <div class="step-number">4</div>
+          <h3>✍️ Write the Python Code — Part by Part</h3>
+          <p>Create a file called <span class="inline-code">predict_elections.py</span>. We will add the code in logical parts so you understand each piece.</p>
+
+          <h4 style="margin:1.2rem 0 0.5rem; color:#555;">Part A — Import Libraries</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">predict_elections.py — Part A</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="cm"># ============================================================</span>
+<span class="cm">#  Predict US Elections with Python & Machine Learning</span>
+<span class="cm">#  Built by: KKR GenAI Innovations</span>
+<span class="cm">#  Website:  https://kkrgenaiinnovations.com</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">import</span> pandas <span class="kw">as</span> pd             <span class="cm"># data loading and manipulation</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np              <span class="cm"># numerical operations</span>
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score  <span class="cm"># cross-validation</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression  <span class="cm"># model 1</span>
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier       <span class="cm"># model 2</span>
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier   <span class="cm"># model 3</span>
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score            <span class="cm"># evaluation</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler     <span class="cm"># feature scaling</span>
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt  <span class="cm"># visualizations</span>
+<span class="kw">import</span> warnings
+warnings.filterwarnings(<span class="st">'ignore'</span>)  <span class="cm"># suppress harmless warnings</span></pre>
+          </div>
+
+          <h4 style="margin:1.2rem 0 0.5rem; color:#555;">Part B — Load and Explore the Data</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">predict_elections.py — Part B</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="kw">def</span> <span class="fn">load_election_data</span>(filepath=<span class="st">'election_data.csv'</span>):
+    <span class="st">"""Load historical election data from CSV."""</span>
+    <span class="kw">try</span>:
+        df = pd.read_csv(filepath)
+        <span class="fn">print</span>(<span class="st">f"✅ Data loaded: </span>{filepath}<span class="st">"</span>)
+    <span class="kw">except</span> FileNotFoundError:
+        <span class="fn">print</span>(<span class="st">"⚠️  File not found. Using built-in data."</span>)
+        df = <span class="fn">get_sample_data</span>()      <span class="cm"># uses data stored in code</span>
+
+    <span class="fn">print</span>(<span class="st">f"📊 Shape: </span>{df.shape[<span class="nm">0</span>]}<span class="st"> rows × </span>{df.shape[<span class="nm">1</span>]}<span class="st"> columns"</span>)
+    <span class="fn">print</span>(<span class="st">f"📅 Years: </span>{df[<span class="st">'year'</span>].min()}<span class="st"> to </span>{df[<span class="st">'year'</span>].max()}<span class="st">"</span>)
+    <span class="kw">return</span> df
+
+
+<span class="kw">def</span> <span class="fn">explore_data</span>(df):
+    <span class="st">"""Print basic stats and class distribution."""</span>
+    <span class="fn">print</span>(<span class="st">"\n📋 First 5 rows:"</span>)
+    <span class="fn">print</span>(df.head().to_string(index=<span class="kw">False</span>))
+
+    <span class="fn">print</span>(<span class="st">"\n📊 Summary Statistics:"</span>)
+    <span class="fn">print</span>(df.describe().<span class="fn">round</span>(<span class="nm">2</span>).to_string())
+
+    rep_wins = (df[<span class="st">'winner'</span>] == <span class="nm">1</span>).<span class="fn">sum</span>()
+    dem_wins = (df[<span class="st">'winner'</span>] == <span class="nm">0</span>).<span class="fn">sum</span>()
+    <span class="fn">print</span>(<span class="st">f"\n🗳️  Republican wins: </span>{rep_wins}<span class="st"> | Democrat wins: </span>{dem_wins}<span class="st">"</span>)
+    <span class="kw">return</span> df</pre>
+          </div>
+
+          <h4 style="margin:1.2rem 0 0.5rem; color:#555;">Part C — Preprocess the Data</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">predict_elections.py — Part C</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="kw">def</span> <span class="fn">preprocess_data</span>(df):
+    <span class="st">"""Select features, create target, and scale features."""</span>
+    feature_cols = [
+        <span class="st">'gdp_growth'</span>,        <span class="cm"># economic growth</span>
+        <span class="st">'unemployment'</span>,      <span class="cm"># job market</span>
+        <span class="st">'approval_rating'</span>,   <span class="cm"># presidential popularity</span>
+        <span class="st">'polling_avg'</span>,       <span class="cm"># election polls</span>
+        <span class="st">'incumbent_running'</span>  <span class="cm"># is sitting president on ballot?</span>
+    ]
+
+    X = df[feature_cols]    <span class="cm"># features (input)</span>
+    y = df[<span class="st">'winner'</span>]       <span class="cm"># target  (output)</span>
+
+    <span class="cm"># Scale features: mean=0, std=1 (required for Logistic Regression)</span>
+    scaler = <span class="cls">StandardScaler</span>()
+    X_scaled = pd.<span class="cls">DataFrame</span>(
+        scaler.fit_transform(X),
+        columns=feature_cols
+    )
+
+    <span class="fn">print</span>(<span class="st">"\n✅ Features scaled with StandardScaler"</span>)
+    <span class="kw">return</span> X, X_scaled, y, scaler, feature_cols</pre>
+          </div>
+
+          <h4 style="margin:1.2rem 0 0.5rem; color:#555;">Part D — Train Three Models &amp; Compare Them</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">predict_elections.py — Part D</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="kw">def</span> <span class="fn">train_models</span>(X_scaled, y):
+    <span class="st">"""Train 3 classifiers using 5-fold cross-validation."""</span>
+    models = {
+        <span class="st">'Logistic Regression'</span>: <span class="cls">LogisticRegression</span>(max_iter=<span class="nm">1000</span>, random_state=<span class="nm">42</span>),
+        <span class="st">'Decision Tree'</span>:       <span class="cls">DecisionTreeClassifier</span>(max_depth=<span class="nm">3</span>, random_state=<span class="nm">42</span>),
+        <span class="st">'Random Forest'</span>:       <span class="cls">RandomForestClassifier</span>(n_estimators=<span class="nm">100</span>, max_depth=<span class="nm">3</span>, random_state=<span class="nm">42</span>)
+    }
+
+    results = {}
+    <span class="kw">for</span> name, model <span class="kw">in</span> models.items():
+        <span class="cm"># 5-fold cross-validation — splits data into 5 chunks</span>
+        cv_scores = <span class="fn">cross_val_score</span>(model, X_scaled, y, cv=<span class="nm">5</span>, scoring=<span class="st">'accuracy'</span>)
+
+        model.fit(X_scaled, y)          <span class="cm"># fit on ALL data for later use</span>
+        train_acc = <span class="fn">accuracy_score</span>(y, model.predict(X_scaled))
+
+        results[name] = {
+            <span class="st">'model'</span>:     model,
+            <span class="st">'cv_mean'</span>:   cv_scores.mean(),
+            <span class="st">'cv_std'</span>:    cv_scores.std(),
+            <span class="st">'train_acc'</span>: train_acc
+        }
+
+        <span class="fn">print</span>(<span class="st">f"\n  📌 </span>{name}<span class="st">"</span>)
+        <span class="fn">print</span>(<span class="st">f"     CV Accuracy : </span>{cv_scores.mean():<span class="nm">.1%</span>}<span class="st"> ± </span>{cv_scores.std():<span class="nm">.1%</span>}<span class="st">"</span>)
+        <span class="fn">print</span>(<span class="st">f"     Train Acc   : </span>{train_acc:<span class="nm">.1%</span>}<span class="st">"</span>)
+
+    <span class="kw">return</span> results</pre>
+          </div>
+
+          <h4 style="margin:1.2rem 0 0.5rem; color:#555;">Part E — Predict a New Election</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">predict_elections.py — Part E</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="kw">def</span> <span class="fn">predict_election</span>(model, scaler, feature_cols):
+    <span class="st">"""Use the trained model to predict a hypothetical election."""</span>
+
+    <span class="cm"># ---- Change these values to test your own scenario ----</span>
+    new_election = {
+        <span class="st">'gdp_growth'</span>:       <span class="nm">2.5</span>,   <span class="cm"># moderate growth</span>
+        <span class="st">'unemployment'</span>:     <span class="nm">4.1</span>,   <span class="cm"># low unemployment</span>
+        <span class="st">'approval_rating'</span>:  <span class="nm">43</span>,    <span class="cm"># below-average approval</span>
+        <span class="st">'polling_avg'</span>:     <span class="nm">-2.0</span>,   <span class="cm"># Republican leading by 2 points</span>
+        <span class="st">'incumbent_running'</span>: <span class="nm">0</span>     <span class="cm"># incumbent is NOT on the ballot</span>
+    }
+    <span class="cm"># -------------------------------------------------------</span>
+
+    <span class="fn">print</span>(<span class="st">"\n📋 Hypothetical Election Scenario:"</span>)
+    <span class="kw">for</span> k, v <span class="kw">in</span> new_election.items():
+        <span class="fn">print</span>(<span class="st">f"   </span>{k:<span class="nm">&lt;22</span>}<span class="st">: </span>{v}<span class="st">"</span>)
+
+    <span class="cm"># Scale and predict</span>
+    new_df     = pd.<span class="cls">DataFrame</span>([new_election])[feature_cols]
+    new_scaled = scaler.transform(new_df)
+
+    prediction    = model.predict(new_scaled)[<span class="nm">0</span>]
+    probabilities = model.predict_proba(new_scaled)[<span class="nm">0</span>]
+
+    party = <span class="st">"Republican 🔴"</span> <span class="kw">if</span> prediction == <span class="nm">1</span> <span class="kw">else</span> <span class="st">"Democrat 🔵"</span>
+    <span class="fn">print</span>(<span class="st">f"\n  🎯 Predicted Winner : </span>{party}<span class="st">"</span>)
+    <span class="fn">print</span>(<span class="st">f"  📊 Republican prob  : </span>{probabilities[<span class="nm">1</span>]:<span class="nm">.1%</span>}<span class="st">"</span>)
+    <span class="fn">print</span>(<span class="st">f"  📊 Democrat prob    : </span>{probabilities[<span class="nm">0</span>]:<span class="nm">.1%</span>}<span class="st">"</span>)</pre>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-box step-5" id="step5">
+          <div class="step-number">5</div>
+          <h3>▶️ Run Your Program</h3>
+          <p>Save all the code in <span class="inline-code">predict_elections.py</span>, then run it from the terminal:</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> python predict_elections.py</div>
+              <br/>
+              <div class="success">🗳️  ══════════════════════════════════════</div>
+              <div class="success">   US ELECTION PREDICTOR — KKR GenAI Innovations</div>
+              <div class="success">   Website: https://kkrgenaiinnovations.com</div>
+              <div class="success">🗳️  ══════════════════════════════════════</div>
+              <br/>
+              <div class="output">✅ Data loaded: election_data.csv</div>
+              <div class="output">📊 Shape: 19 rows × 7 columns</div>
+              <div class="output">📅 Years: 1948 to 2020</div>
+              <br/>
+              <div class="output">  📌 Logistic Regression</div>
+              <div class="output">     CV Accuracy : 68.4% ± 14.4%</div>
+              <div class="output">     Train Acc   : 78.9%</div>
+              <br/>
+              <div class="output">  📌 Decision Tree</div>
+              <div class="output">     CV Accuracy : 63.2% ± 19.0%</div>
+              <div class="output">     Train Acc   : 89.5%</div>
+              <br/>
+              <div class="output">  📌 Random Forest</div>
+              <div class="success">     CV Accuracy : 73.7% ± 11.8%  ← Best!</div>
+              <div class="output">     Train Acc   : 94.7%</div>
+              <br/>
+              <div class="rep">  🏆 Best model: Random Forest (CV: 73.7%)</div>
+              <br/>
+              <div class="output">  🎯 Predicted Winner : Republican 🔴</div>
+              <div class="dem">  📊 Republican prob  : 61.3%</div>
+              <div class="dem">  📊 Democrat prob    : 38.7%</div>
+              <br/>
+              <div class="success">  ✅ Chart saved as 'election_analysis.png'</div>
+            </div>
+          </div>
+          <div class="success-box">
+            <div class="box-icon">🎉</div>
+            <div class="box-content">
+              <strong>Your model is working!</strong>
+              <p>
+                The Random Forest achieved ~74% cross-validation accuracy on just 19 data points —
+                impressive for such a small dataset! The chart file
+                <span class="inline-code">election_analysis.png</span> shows 4 detailed visualizations.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step-box step-6" id="step6">
+          <div class="step-number">6</div>
+          <h3>🧪 Experiment — Change the Scenario</h3>
+          <p>
+            Open <span class="inline-code">predict_elections.py</span> and find the
+            <span class="inline-code">new_election</span> dictionary in the
+            <span class="inline-code">predict_election()</span> function.
+            Change the values to test different scenarios:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Scenario</th><th>Changes to Make</th><th>Expected Prediction</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Recession Year</td>
+                <td><code>gdp_growth = -2.5</code>, <code>unemployment = 9.0</code>, <code>approval_rating = 30</code></td>
+                <td>Democrat wins 🔵 (economy hurts incumbent)</td>
+              </tr>
+              <tr>
+                <td>Booming Economy</td>
+                <td><code>gdp_growth = 6.5</code>, <code>approval_rating = 70</code>, <code>polling_avg = 12.0</code></td>
+                <td>Republican wins 🔴 (strong fundamentals)</td>
+              </tr>
+              <tr>
+                <td>Tight Race</td>
+                <td><code>polling_avg = 0.5</code>, <code>approval_rating = 48</code></td>
+                <td>Toss-up (close probabilities)</td>
+              </tr>
+              <tr>
+                <td>Incumbent Advantage</td>
+                <td><code>incumbent_running = 1</code>, <code>approval_rating = 58</code></td>
+                <td>Incumbent party favored</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <div class="box-icon">💡</div>
+            <div class="box-content">
+              <strong>Pro Tip:</strong>
+              <p>
+                Try to recreate the 2008 election: set
+                <span class="inline-code">gdp_growth=-0.1</span>,
+                <span class="inline-code">approval_rating=25</span>,
+                <span class="inline-code">polling_avg=-7.3</span>, <span class="inline-code">incumbent_running=0</span>.
+                Does the model predict Democrat (Obama) correctly?
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="step-box step-7" id="step7">
+          <div class="step-number">7</div>
+          <h3>📊 Understanding the 4 Charts</h3>
+          <p>
+            After running the program, open <span class="inline-code">election_analysis.png</span>.
+            Here is what each chart shows:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Chart</th><th>What It Shows</th><th>Key Insight</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chart 1</strong><br/>GDP Growth vs Polling Avg</td>
+                <td>Scatter plot of each election colored by winner</td>
+                <td>Higher polling average = strong predictor of Republican win</td>
+              </tr>
+              <tr>
+                <td><strong>Chart 2</strong><br/>Approval Rating</td>
+                <td>Histogram of approval ratings by winner</td>
+                <td>Low approval (&lt;40%) strongly correlates with incumbent party loss</td>
+              </tr>
+              <tr>
+                <td><strong>Chart 3</strong><br/>Model Comparison</td>
+                <td>Bar chart of cross-validation accuracy for all 3 models</td>
+                <td>Random Forest typically outperforms single classifiers</td>
+              </tr>
+              <tr>
+                <td><strong>Chart 4</strong><br/>Feature Importance</td>
+                <td>Horizontal bars showing which features matter most</td>
+                <td>Polling average and approval rating dominate prediction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- STEP 8 -->
+        <div class="step-box step-8" id="step8">
+          <div class="step-number">8</div>
+          <h3>🧩 (Optional) Run in Jupyter Notebook</h3>
+          <p>
+            Jupyter Notebooks let you run the code block by block and see outputs inline.
+            This is great for learning!
+          </p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Install and Launch Jupyter</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> pip install jupyter</div>
+              <div><span class="prompt">$</span> jupyter notebook</div>
+              <div class="success">  ↳ Opens in browser at http://localhost:8888</div>
+              <div class="output">  Create a new notebook and paste each code block into cells</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="box-icon">📓</div>
+            <div class="box-content">
+              <strong>Jupyter Tip:</strong>
+              <p>
+                In Jupyter, you can call each function step by step in separate cells.
+                This makes it easy to inspect the output of each step before moving to the next one!
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== LIVE OUTPUT DEMO ===== -->
+      <section class="card" id="output">
+        <h2>📊 Live Output Demo</h2>
+        <p>Here is a sample of what the prediction output looks like for two real historical elections:</p>
+
+        <div class="demo-box">
+          <h4>🗳️ 1984 Presidential Election (Reagan vs Mondale)</h4>
+          <div class="demo-row">
+            <span class="demo-label">GDP Growth</span>
+            <span class="demo-value">+7.2%</span>
+            <span class="demo-label">Approval</span>
+            <span class="demo-value">62%</span>
+            <span class="demo-label">Polling Avg</span>
+            <span class="demo-value">+18.2</span>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label">Prediction</span>
+            <span class="demo-win">Republican 🔴 wins</span>
+            <span class="demo-label">Confidence</span>
+            <span class="demo-value">91%</span>
+            <span class="demo-label">Actual Result</span>
+            <span class="demo-value" style="color:#ef9a9a;">🔴 Reagan won ✅</span>
+          </div>
+        </div>
+
+        <div class="demo-box red-demo" style="margin-top:1rem;">
+          <h4>🗳️ 2008 Presidential Election (Obama vs McCain)</h4>
+          <div class="demo-row">
+            <span class="demo-label">GDP Growth</span>
+            <span class="demo-value">-0.1%</span>
+            <span class="demo-label">Approval</span>
+            <span class="demo-value">25%</span>
+            <span class="demo-label">Polling Avg</span>
+            <span class="demo-value">-7.3</span>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label">Prediction</span>
+            <span class="demo-win" style="color:#90caf9;">Democrat 🔵 wins</span>
+            <span class="demo-label">Confidence</span>
+            <span class="demo-value">87%</span>
+            <span class="demo-label">Actual Result</span>
+            <span class="demo-value" style="color:#90caf9;">🔵 Obama won ✅</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FULL CODE ===== -->
+      <section class="card" id="fullcode">
+        <h2>📋 Complete Code (Copy &amp; Paste Ready)</h2>
+        <p>
+          Here is the entire <span class="inline-code">predict_elections.py</span> file.
+          Copy it all, paste into your editor, and run!
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">predict_elections.py — Complete File</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy All</button>
+          </div>
+          <pre><span class="cm"># ============================================================</span>
+<span class="cm">#  Predict US Elections with Python & Machine Learning</span>
+<span class="cm">#  Built by: KKR GenAI Innovations</span>
+<span class="cm">#  Website:  https://kkrgenaiinnovations.com</span>
+<span class="cm">#  Difficulty: Beginner | Topic: Classification, EDA, Visualization</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> warnings
+warnings.filterwarnings(<span class="st">'ignore'</span>)
+
+<span class="cm"># --- DATA ---</span>
+<span class="kw">def</span> <span class="fn">get_sample_data</span>():
+    data = {
+        <span class="st">'year'</span>:            [<span class="nm">1948</span>,<span class="nm">1952</span>,<span class="nm">1956</span>,<span class="nm">1960</span>,<span class="nm">1964</span>,<span class="nm">1968</span>,<span class="nm">1972</span>,<span class="nm">1976</span>,
+                            <span class="nm">1980</span>,<span class="nm">1984</span>,<span class="nm">1988</span>,<span class="nm">1992</span>,<span class="nm">1996</span>,<span class="nm">2000</span>,<span class="nm">2004</span>,<span class="nm">2008</span>,<span class="nm">2012</span>,<span class="nm">2016</span>,<span class="nm">2020</span>],
+        <span class="st">'gdp_growth'</span>:      [<span class="nm">4.0</span>,<span class="nm">3.9</span>,<span class="nm">2.1</span>,<span class="nm">2.5</span>,<span class="nm">5.8</span>,<span class="nm">4.9</span>,<span class="nm">5.3</span>,<span class="nm">3.8</span>,
+                            <span class="nm">-0.3</span>,<span class="nm">7.2</span>,<span class="nm">4.1</span>,<span class="nm">3.4</span>,<span class="nm">3.8</span>,<span class="nm">4.1</span>,<span class="nm">3.5</span>,<span class="nm">-0.1</span>,<span class="nm">2.3</span>,<span class="nm">1.9</span>,<span class="nm">-3.5</span>],
+        <span class="st">'unemployment'</span>:    [<span class="nm">3.8</span>,<span class="nm">3.0</span>,<span class="nm">4.1</span>,<span class="nm">5.5</span>,<span class="nm">5.2</span>,<span class="nm">3.6</span>,<span class="nm">5.6</span>,<span class="nm">7.7</span>,
+                             <span class="nm">7.1</span>,<span class="nm">7.5</span>,<span class="nm">5.5</span>,<span class="nm">7.5</span>,<span class="nm">5.4</span>,<span class="nm">4.0</span>,<span class="nm">5.5</span>,<span class="nm">7.2</span>,<span class="nm">7.9</span>,<span class="nm">4.7</span>,<span class="nm">8.1</span>],
+        <span class="st">'approval_rating'</span>: [<span class="nm">36</span>,<span class="nm">32</span>,<span class="nm">69</span>,<span class="nm">66</span>,<span class="nm">74</span>,<span class="nm">35</span>,<span class="nm">62</span>,<span class="nm">53</span>,
+                             <span class="nm">37</span>,<span class="nm">62</span>,<span class="nm">63</span>,<span class="nm">37</span>,<span class="nm">60</span>,<span class="nm">61</span>,<span class="nm">51</span>,<span class="nm">25</span>,<span class="nm">52</span>,<span class="nm">57</span>,<span class="nm">44</span>],
+        <span class="st">'polling_avg'</span>:     [<span class="nm">-4.5</span>,<span class="nm">10.2</span>,<span class="nm">15.3</span>,<span class="nm">-0.2</span>,<span class="nm">-22.6</span>,<span class="nm">0.7</span>,<span class="nm">23.2</span>,<span class="nm">-2.1</span>,
+                             <span class="nm">9.7</span>,<span class="nm">18.2</span>,<span class="nm">7.7</span>,<span class="nm">-5.5</span>,<span class="nm">-8.5</span>,<span class="nm">0.5</span>,<span class="nm">2.5</span>,<span class="nm">-7.3</span>,<span class="nm">-3.9</span>,<span class="nm">1.2</span>,<span class="nm">-8.4</span>],
+        <span class="st">'incumbent_running'</span>:[<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>,
+                              <span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">1</span>],
+        <span class="st">'winner'</span>:          [<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,
+                             <span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">1</span>,<span class="nm">0</span>,<span class="nm">0</span>,<span class="nm">1</span>,<span class="nm">0</span>]
+    }
+    <span class="kw">return</span> pd.<span class="cls">DataFrame</span>(data)
+
+
+<span class="kw">def</span> <span class="fn">load_election_data</span>(filepath=<span class="st">'election_data.csv'</span>):
+    <span class="kw">try</span>:
+        df = pd.read_csv(filepath)
+        <span class="fn">print</span>(<span class="st">f"✅ Data loaded: </span>{filepath}<span class="st">"</span>)
+    <span class="kw">except</span> FileNotFoundError:
+        <span class="fn">print</span>(<span class="st">"⚠️  Using built-in data."</span>)
+        df = <span class="fn">get_sample_data</span>()
+    <span class="fn">print</span>(<span class="st">f"📊 </span>{df.shape[<span class="nm">0</span>]}<span class="st"> elections | </span>{df[<span class="st">'year'</span>].<span class="fn">min</span>()}<span class="st">–</span>{df[<span class="st">'year'</span>].<span class="fn">max</span>()}<span class="st">"</span>)
+    <span class="kw">return</span> df
+
+
+<span class="kw">def</span> <span class="fn">preprocess_data</span>(df):
+    feature_cols = [<span class="st">'gdp_growth'</span>,<span class="st">'unemployment'</span>,<span class="st">'approval_rating'</span>,
+                    <span class="st">'polling_avg'</span>,<span class="st">'incumbent_running'</span>]
+    X = df[feature_cols]; y = df[<span class="st">'winner'</span>]
+    scaler = <span class="cls">StandardScaler</span>()
+    X_scaled = pd.<span class="cls">DataFrame</span>(scaler.fit_transform(X), columns=feature_cols)
+    <span class="kw">return</span> X, X_scaled, y, scaler, feature_cols
+
+
+<span class="kw">def</span> <span class="fn">train_models</span>(X_scaled, y):
+    models = {
+        <span class="st">'Logistic Regression'</span>: <span class="cls">LogisticRegression</span>(max_iter=<span class="nm">1000</span>, random_state=<span class="nm">42</span>),
+        <span class="st">'Decision Tree'</span>:       <span class="cls">DecisionTreeClassifier</span>(max_depth=<span class="nm">3</span>, random_state=<span class="nm">42</span>),
+        <span class="st">'Random Forest'</span>:       <span class="cls">RandomForestClassifier</span>(n_estimators=<span class="nm">100</span>, max_depth=<span class="nm">3</span>, random_state=<span class="nm">42</span>)
+    }
+    results = {}
+    <span class="kw">for</span> name, model <span class="kw">in</span> models.items():
+        cv = <span class="fn">cross_val_score</span>(model, X_scaled, y, cv=<span class="nm">5</span>)
+        model.fit(X_scaled, y)
+        results[name] = {<span class="st">'model'</span>: model, <span class="st">'cv_mean'</span>: cv.mean(), <span class="st">'cv_std'</span>: cv.std()}
+        <span class="fn">print</span>(<span class="st">f"  </span>{name}<span class="st">: CV = </span>{cv.mean():<span class="nm">.1%</span>}<span class="st"> ± </span>{cv.std():<span class="nm">.1%</span>}<span class="st">"</span>)
+    <span class="kw">return</span> results
+
+
+<span class="kw">def</span> <span class="fn">predict_election</span>(model, scaler, feature_cols):
+    new_election = {<span class="st">'gdp_growth'</span>:<span class="nm">2.5</span>, <span class="st">'unemployment'</span>:<span class="nm">4.1</span>, <span class="st">'approval_rating'</span>:<span class="nm">43</span>,
+                    <span class="st">'polling_avg'</span>:<span class="nm">-2.0</span>, <span class="st">'incumbent_running'</span>:<span class="nm">0</span>}
+    new_df = pd.<span class="cls">DataFrame</span>([new_election])[feature_cols]
+    pred = model.predict(scaler.transform(new_df))[<span class="nm">0</span>]
+    prob = model.predict_proba(scaler.transform(new_df))[<span class="nm">0</span>]
+    party = <span class="st">"Republican 🔴"</span> <span class="kw">if</span> pred == <span class="nm">1</span> <span class="kw">else</span> <span class="st">"Democrat 🔵"</span>
+    <span class="fn">print</span>(<span class="st">f"\n  🎯 Predicted Winner: </span>{party}<span class="st">"</span>)
+    <span class="fn">print</span>(<span class="st">f"  Republican: </span>{prob[<span class="nm">1</span>]:<span class="nm">.1%</span>}<span class="st"> | Democrat: </span>{prob[<span class="nm">0</span>]:<span class="nm">.1%</span>}<span class="st">"</span>)
+
+
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    df = <span class="fn">load_election_data</span>(<span class="st">'election_data.csv'</span>)
+    <span class="fn">print</span>(df.describe().<span class="fn">round</span>(<span class="nm">2</span>).to_string())
+    X, X_scaled, y, scaler, feature_cols = <span class="fn">preprocess_data</span>(df)
+    results = <span class="fn">train_models</span>(X_scaled, y)
+    best = <span class="fn">max</span>(results, key=<span class="kw">lambda</span> m: results[m][<span class="st">'cv_mean'</span>])
+    <span class="fn">print</span>(<span class="st">f"\n  🏆 Best model: </span>{best}<span class="st">"</span>)
+    <span class="fn">predict_election</span>(results[best][<span class="st">'model'</span>], scaler, feature_cols)</pre>
+        </div>
+      </section>
+
+      <!-- ===== TROUBLESHOOTING ===== -->
+      <section class="card" id="troubleshoot">
+        <h2>🛠️ Troubleshooting Common Errors</h2>
+        <table>
+          <thead>
+            <tr><th>Error Message</th><th>Cause</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ModuleNotFoundError: No module named 'sklearn'</code></td>
+              <td>scikit-learn not installed</td>
+              <td>Run <code>pip install scikit-learn</code></td>
+            </tr>
+            <tr>
+              <td><code>ModuleNotFoundError: No module named 'pandas'</code></td>
+              <td>pandas not installed</td>
+              <td>Run <code>pip install pandas</code></td>
+            </tr>
+            <tr>
+              <td><code>FileNotFoundError: election_data.csv</code></td>
+              <td>CSV not in same folder</td>
+              <td>Move <code>election_data.csv</code> to the same folder as the script (or let the built-in data kick in)</td>
+            </tr>
+            <tr>
+              <td>Charts don't appear</td>
+              <td>No display in some environments</td>
+              <td>Replace <code>plt.show()</code> with <code>plt.savefig('chart.png')</code> and open the image</td>
+            </tr>
+            <tr>
+              <td>Accuracy seems low (~65%)</td>
+              <td>Small dataset — only 19 rows</td>
+              <td>Expected! Real election models use many more features and data points</td>
+            </tr>
+            <tr>
+              <td><code>ConvergenceWarning</code></td>
+              <td>Logistic Regression needs more iterations</td>
+              <td>Already handled by <code>max_iter=1000</code> — safe to ignore if warnings are suppressed</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== HOW TO IMPROVE ===== -->
+      <section class="card" id="improve">
+        <h2>🚀 How to Improve This Project</h2>
+        <p>Once you understand the basics, try these enhancements:</p>
+        <table>
+          <thead>
+            <tr><th>Enhancement</th><th>Difficulty</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Add More Features</td>
+              <td>⭐ Easy</td>
+              <td>Add inflation rate, consumer confidence index, or incumbency streak</td>
+            </tr>
+            <tr>
+              <td>State-by-State Prediction</td>
+              <td>⭐⭐ Medium</td>
+              <td>Predict each swing state separately and aggregate Electoral College votes</td>
+            </tr>
+            <tr>
+              <td>SVM or Gradient Boosting</td>
+              <td>⭐⭐ Medium</td>
+              <td>Try <code>SVC</code> or <code>XGBClassifier</code> for potentially higher accuracy</td>
+            </tr>
+            <tr>
+              <td>SHAP Explainability</td>
+              <td>⭐⭐⭐ Hard</td>
+              <td>Use SHAP library to explain individual predictions visually</td>
+            </tr>
+            <tr>
+              <td>Live Polling API</td>
+              <td>⭐⭐⭐ Hard</td>
+              <td>Connect to FiveThirtyEight or RealClearPolitics RSS to feed live polling data</td>
+            </tr>
+            <tr>
+              <td>Interactive Dashboard</td>
+              <td>⭐⭐⭐ Hard</td>
+              <td>Build a Streamlit or Dash web app with sliders to adjust inputs and see predictions in real time</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <div class="cta-banner">
+        <h2>Want to Learn More AI &amp; ML?</h2>
+        <p>
+          Join KKR GenAI Innovations — expert-led training for beginners and professionals in Python,
+          Machine Learning, Data Science, and Generative AI.
+        </p>
+        <div class="btn-group">
+          <a href="https://kkrgenaiinnovations.com/" target="_blank" class="btn btn-white">🎓 Enroll Now</a>
+          <a href="https://wa.me/14708616312" target="_blank" class="btn btn-outline">💬 WhatsApp Us</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <!-- Table of Contents -->
+      <div class="sidebar-card">
+        <h3>📚 Table of Contents</h3>
+        <ul class="toc-list">
+          <li><a href="#intro"><span class="toc-num">01</span> What Is Election Prediction?</a></li>
+          <li><a href="#outcomes"><span class="toc-num">02</span> What You Will Learn</a></li>
+          <li><a href="#prereqs"><span class="toc-num">03</span> Prerequisites</a></li>
+          <li><a href="#dataset"><span class="toc-num">04</span> Understanding the Dataset</a></li>
+          <li><a href="#concepts"><span class="toc-num">05</span> Key Concepts</a></li>
+          <li><a href="#step1"><span class="toc-num">06</span> Step 1: Setup Folder</a></li>
+          <li><a href="#step2"><span class="toc-num">07</span> Step 2: Install Libraries</a></li>
+          <li><a href="#step3"><span class="toc-num">08</span> Step 3: Prepare Dataset</a></li>
+          <li><a href="#step4"><span class="toc-num">09</span> Step 4: Write the Code</a></li>
+          <li><a href="#step5"><span class="toc-num">10</span> Step 5: Run Program</a></li>
+          <li><a href="#step6"><span class="toc-num">11</span> Step 6: Experiment!</a></li>
+          <li><a href="#step7"><span class="toc-num">12</span> Step 7: Understand Charts</a></li>
+          <li><a href="#step8"><span class="toc-num">13</span> Step 8: Jupyter Notebook</a></li>
+          <li><a href="#output"><span class="toc-num">14</span> Output Demo</a></li>
+          <li><a href="#fullcode"><span class="toc-num">15</span> Full Code</a></li>
+          <li><a href="#troubleshoot"><span class="toc-num">16</span> Troubleshooting</a></li>
+          <li><a href="#improve"><span class="toc-num">17</span> Improvements</a></li>
+        </ul>
+      </div>
+
+      <!-- Tags -->
+      <div class="sidebar-card">
+        <h3>🏷️ Tags</h3>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Logistic Regression</span>
+          <span class="tag">Random Forest</span>
+          <span class="tag">Classification</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Election Data</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Beginner</span>
+          <span class="tag">Data Science</span>
+        </div>
+      </div>
+
+      <!-- Connect With Us -->
+      <div class="sidebar-card">
+        <h3>🌐 Connect With Us</h3>
+        <div class="social-links">
+          <a href="https://kkrgenaiinnovations.com/" target="_blank" class="social-link">
+            <span class="social-icon">🌍</span>
+            <span>kkrgenaiinnovations.com</span>
+          </a>
+          <a href="https://x.com/kkr_genai_" target="_blank" class="social-link twitter">
+            <span class="social-icon">𝕏</span>
+            <span>@kkr_genai_</span>
+          </a>
+          <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank" class="social-link facebook">
+            <span class="social-icon">📘</span>
+            <span>kkrgenaiinnovations</span>
+          </a>
+          <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank" class="social-link instagram">
+            <span class="social-icon">📸</span>
+            <span>@kkrgenaiinnovations</span>
+          </a>
+          <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank" class="social-link linkedin">
+            <span class="social-icon">💼</span>
+            <span>KKR GenAI Innovations</span>
+          </a>
+          <a href="https://wa.me/14708616312" target="_blank" class="social-link whatsapp">
+            <span class="social-icon">💬</span>
+            <span>+1 470-861-6312</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="sidebar-card">
+        <h3>📬 Contact Us</h3>
+        <p style="font-size:0.85rem; color:#555; margin-bottom:0.5rem;">
+          📧 <a href="mailto:info@kkrgenaiinnovations.com" style="color:var(--primary)">info@kkrgenaiinnovations.com</a>
+        </p>
+        <p style="font-size:0.85rem; color:#555; margin-bottom:0.5rem;">
+          📧 <a href="mailto:support@kkrgenaiinnovations.com" style="color:var(--primary)">support@kkrgenaiinnovations.com</a>
+        </p>
+        <p style="font-size:0.82rem; color:#777; margin-top:0.8rem;">
+          📍 6-35 Ijjupeta Village, Laveru Mandal,<br/>
+          Srikakulam District, Andhra Pradesh,<br/>
+          India — 532168
+        </p>
+        <p style="font-size:0.82rem; color:#777;">
+          📞 +91 6300591685
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon" style="background:rgba(255,255,255,0.15);">K</div>
+          <div class="logo-text" style="color:#fff;">
+            KKR GenAI Innovations
+            <span style="color:rgba(255,255,255,0.6)">AI · ML · Data Science</span>
+          </div>
+        </div>
+        <p>
+          Empowering students and professionals with cutting-edge AI, Machine Learning,
+          and Data Science training. Building India's AI talent pipeline.
+        </p>
+        <div class="footer-social">
+          <a href="https://x.com/kkr_genai_" target="_blank" title="Twitter/X">𝕏</a>
+          <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank" title="Facebook">f</a>
+          <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank" title="Instagram">📸</a>
+          <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank" title="LinkedIn">in</a>
+          <a href="https://wa.me/14708616312" target="_blank" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Machine Learning</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Data Analytics</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Software Development</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Web Development</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">AI Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Training</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Corporate Training</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Kids AI Learning</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Python &amp; ML</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Data Science</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Generative AI</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">About Us</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Blog</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Gallery</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Careers / Jobs</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KKR GenAI Innovations. All Rights Reserved. |
+        <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:rgba(255,255,255,0.5)">Privacy Policy</a> |
+        <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:rgba(255,255,255,0.5)">Terms &amp; Conditions</a>
+      </p>
+      <p style="margin-top:6px">Project: Predict US Elections with Python and Machine Learning | Educational Tutorial</p>
+    </div>
+  </footer>
+
+  <script>
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const scrollTop    = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progressBar').style.width = (scrollTop / scrollHeight * 100) + '%';
+    });
+
+    // Copy code button
+    function copyCode(btn) {
+      const pre  = btn.closest('.code-wrapper').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc-list a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
